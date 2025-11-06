@@ -4,7 +4,15 @@ class PizzaPiter(
 ) : PizzaCity(
     neapolitanPizzaPrice, romanPizzaPrice,
     sicilianPizzaPrice, tyroleanPizzaPrice
-) {
+),Drink {
+    private val coffeePrice = 200.0
+    override fun drinkSale() {
+        println("Желаете взять кофе?")
+        println("1. Да\n2. Нет")
+        addCoffeeRevenue(coffeePrice)
+        if (readln() == "1") println("К оплате 200 рублей.")
+    }
+
     override fun neapolitanPizzaSale() {
         neapolitanPizzaCount++
         println("Благодарим за покупку неаполитанской пиццы в Санкт-Петербурге!")

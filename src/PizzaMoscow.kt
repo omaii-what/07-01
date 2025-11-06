@@ -4,7 +4,17 @@ class PizzaMoscow(
 ) : PizzaCity(
     neapolitanPizzaPrice, romanPizzaPrice,
     sicilianPizzaPrice, tyroleanPizzaPrice
-) {
+), CheckPhoto {
+    private val discountAmount = 50.0
+    override fun showCheckPhoto() {
+        println("Сфотографировать чек?")
+        println("1. Да\n2. Нет")
+        if (readln() == "1")
+            this.addCheckPhoto()
+            this.addDiscount(discountAmount)
+            println("Предоставлена скидка 50 рублей.")
+    }
+
     override fun neapolitanPizzaSale() {
         neapolitanPizzaCount++
         println("Благодарим за покупку неаполитанской пиццы в Москве!")
